@@ -1,0 +1,294 @@
+/* Teacher Dashboard Styles */
+:root {
+  --primary: #00887A;
+  --primary-light: #77A6F7;
+  --secondary: #FFCCBC;
+  --dark: #2d3436;
+  --light: #FFFFFF;
+  --gray: #636e72;
+  --glass: rgba(255, 255, 255, 0.85);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background-color: #F8FAFC;
+  color: var(--dark);
+  line-height: 1.6;
+}
+
+/* Teacher Container Layout */
+.teacher-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.teacher-sidebar {
+  width: 280px;
+  background: linear-gradient(135deg, #00887A, #00695C);
+  color: white;
+  padding: 2rem 0;
+  position: fixed;
+  height: 100vh;
+  box-shadow: 2px 0 15px rgba(0, 0, 0, 0.1);
+  z-index: 100;
+}
+
+.sidebar-header {
+  padding: 0 1.5rem 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 2rem;
+}
+
+.logo i {
+  font-size: 1.8rem;
+}
+
+.teacher-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.teacher-avatar {
+  width: 50px;
+  height: 50px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+.teacher-name {
+  font-weight: 500;
+  margin-left: 0%;
+}
+
+.sidebar-nav {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sidebar-nav a {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  transition: all 0.3s ease;
+}
+
+.sidebar-nav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.sidebar-nav a.active {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+.notification-badge {
+  background: #FFCCBC;
+  color: #d63031;
+  padding: 0.25rem 0.5rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-left: auto;
+}
+
+.teacher-main {
+  flex: 1;
+  margin-left: 280px;
+  padding: 2rem;
+  background: #f5f7fa;
+  min-height: 100vh;
+}
+
+/* Welcome Banner */
+.welcome-banner {
+  background: linear-gradient(135deg, rgba(0, 136, 122, 0.1), rgba(119, 166, 247, 0.1));
+  padding: 2rem;
+  border-radius: 16px;
+  margin-bottom: 2rem;
+}
+
+.welcome-banner h1 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  color: var(--dark);
+}
+
+.welcome-banner p {
+  color: var(--gray);
+}
+
+/* Features Grid */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.feature-card {
+  background: white;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 136, 122, 0.15);
+}
+
+.card-icon {
+  font-size: 2.5rem;
+  color: var(--primary);
+  margin-bottom: 1.5rem;
+}
+
+.feature-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.feature-card p {
+  color: var(--gray);
+}
+
+.hover-effect {
+  position: absolute;
+  bottom: -50px;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(to right, var(--primary), var(--primary-light));
+  color: white;
+  padding: 1rem;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.feature-card:hover .hover-effect {
+  bottom: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .teacher-sidebar {
+    width: 240px;
+  }
+  .teacher-main {
+    margin-left: 240px;
+  }
+}
+
+@media (max-width: 768px) {
+  .teacher-sidebar {
+    width: 100%;
+    height: auto;
+    position: relative;
+  }
+  .teacher-main {
+    margin-left: 0;
+  }
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* Student Dashboard Specific Styles */
+.student-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.student-sidebar {
+  width: 280px;
+  background: linear-gradient(135deg, #77A6F7, #4d8af0);
+  color: white;
+  padding: 2rem 0;
+  position: fixed;
+  height: 100vh;
+  box-shadow: 2px 0 15px rgba(0, 0, 0, 0.1);
+  z-index: 100;
+}
+
+.student-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.student-avatar {
+  width: 50px;
+  height: 50px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+.student-name {
+  font-weight: 500;
+}
+
+.student-main {
+  flex: 1;
+  margin-left: 280px;
+  padding: 2rem;
+  background: #f5f7fa;
+  min-height: 100vh;
+}
+
+/* Responsive Design for Student Dashboard */
+@media (max-width: 1024px) {
+  .student-sidebar {
+    width: 240px;
+  }
+  .student-main {
+    margin-left: 240px;
+  }
+}
+
+@media (max-width: 768px) {
+  .student-sidebar {
+    width: 100%;
+    height: auto;
+    position: relative;
+  }
+  .student-main {
+    margin-left: 0;
+  }
+}
+
